@@ -22,3 +22,14 @@ function operate(firstNum, secondNum, operator) {
             divide(firstNum, secondNum);
     }
 }
+
+(function () {
+    const numbers = document.querySelector(".numbers");
+    const operators = document.querySelector(".operators");
+    const operatorValues = ["+", "-", "=", "/", "*",]
+    for (let i = 0; i <= 9; i++) {
+
+    }
+
+    operatorValues.forEach((value) =>)
+})();
