@@ -1,0 +1,41 @@
+body > div {
+    display: flex;
+    border: 2px solid black;
+}
+.calculator {
+    flex-flow: column;
+    width: 960px;
+    height: 960px;
+}
+
+.calculator > div {
+    display: flex;
+}
+
+
+.display {
+    margin: 5px;
+    height: 50px;
+    display: flex;
+    border: 2px solid black;  
+}
+
+.buttons {
+    border: 2px solid red;
+    flex: 1 0 90%;
+}
+
+.buttons > div {
+    height: 800px;
+    margin: 5px;
+    border:2px solid black;
+    display: flex;
+}
+
+.numbers {
+    flex: 1 0 75%;
+}
+
+.operators {
+    flex: 1 0 20%;
+}
