@@ -4,8 +4,8 @@ body > div {
 }
 .calculator {
     flex-flow: column;
-    width: 960px;
-    height: 960px;
+    width: 900px;
+    height: 900px;
 }
 
 .calculator > div {

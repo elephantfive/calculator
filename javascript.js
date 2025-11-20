@@ -4,7 +4,9 @@ const subtract = (a, b) => a -b;
 
 const multiply = (a, b) => a * b;
 
-const divide = (a, b) => a / b;
+const divide = (a, b) => {
+    return (b != 0 )? a / b : "Don't you try it!"
+};
 
 let firstNum = "";
 let secondNum = "";
@@ -28,6 +30,7 @@ function operate() {
             output = divide(a, b);
             break;
     }
+    
     const display = document.querySelector(".display");
     secondNum = operator = "";
     firstNum = display.textContent = output;
@@ -68,6 +71,10 @@ function updateDisplay(value) {
     function updateText() {
         const display = document.querySelector(".display");
         display.textContent = `${firstNum} ${operator} ${secondNum}`;
+
+        if (firstNum === "Don't you try it!") {
+            firstNum = "";
+        }
     }
 
     switch(true) {
@@ -76,14 +83,19 @@ function updateDisplay(value) {
             break;
         case (value === "=" && secondNum != ""):
             operate();
+            firstNum = "";
             break;
-        case (operatorValues.includes(value) && secondNum === ""):
+        case (operatorValues.includes(value) && firstNum != "" && secondNum === ""):
+            operator = value;
+            break;
+        case (operatorValues.includes(value) && firstNum != "" && secondNum != ""):
+            operate()
             operator = value;
             break;
         case (operator != "" && !(operatorValues.includes(value))):
             secondNum += value;
             break;
-        case (operator === ""):
+        case (operator === "" && !(operatorValues.includes(value))):
             firstNum += value;
             break;
     }
