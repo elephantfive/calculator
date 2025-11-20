@@ -82,19 +82,8 @@ function updateDisplay(value) {
         }
     }
 
-    if (validNumbers.includes(value) || (value === "Backspace")) {
-        if (value === "Backspace") {
-            console.log(value);
-            if (secondNum != "") {
-                    secondNum = secondNum.slice(0, -1);
-                } else if (operator != "") {
-                    operator = "";
-                } else if (firstNum != "") {
-                    firstNum = firstNum.slice(0, -1);
-                }
-        } else if (value === "Clear") {
-            secondNum = firstNum = operator = "";
-        } else if (value === "=" && secondNum != "") {
+    if (validNumbers.includes(value)) {
+        if (value === "=" && secondNum != "") {
             operate();
             firstNum = "";
         } else if (operatorValues.includes(value) && firstNum != "" && secondNum === "") {
@@ -111,7 +100,18 @@ function updateDisplay(value) {
                 firstNum += value;
             }
         }
-    }
+    } else if (value === "Backspace") {
+        console.log(value);
+        if (secondNum != "") {
+                secondNum = secondNum.slice(0, -1);
+            } else if (operator != "") {
+                operator = "";
+            } else if (firstNum != "") {
+                firstNum = firstNum.slice(0, -1);
+            }
+    } else if (value === "Clear" || value === "Escape") {
+        secondNum = firstNum = operator = "";
+    } 
     if (value != "=") {
         updateText();
     }
