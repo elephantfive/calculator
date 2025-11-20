@@ -27,9 +27,21 @@ function operate(firstNum, secondNum, operator) {
     const numbers = document.querySelector(".numbers");
     const operators = document.querySelector(".operators");
     const operatorValues = ["+", "-", "=", "/", "*",]
-    for (let i = 0; i <= 9; i++) {
+    
 
+    for (let i = 0; i <= 9; i++) {
+        const newButton = document.createElement("button");
+        newButton.textContent = i;
+        newButton.style.display = "flex";
+        newButton.style.flex = "1 1 30%"
+        numbers.appendChild(newButton);
     }
 
-    operatorValues.forEach((value) =>)
+    operatorValues.forEach((value) => {
+        const newButton = document.createElement("button");
+        newButton.textContent = value;
+        newButton.style.display = "flex"
+        newButton.style.flex= "1 1 100%";
+        operators.appendChild(newButton);
+    })
 })();

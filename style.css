@@ -15,13 +15,12 @@ body > div {
 
 .display {
     margin: 5px;
-    height: 50px;
+    height: 150px;
     display: flex;
     border: 2px solid black;  
 }
 
 .buttons {
-    border: 2px solid red;
     flex: 1 0 90%;
 }
 
@@ -33,10 +32,12 @@ body > div {
 }
 
 .numbers {
+    flex-flow: wrap;
     flex: 1 0 75%;
 }
 
 .operators {
+    flex-flow: wrap;
     flex: 1 0 20%;
 }
 
