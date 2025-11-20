@@ -106,10 +106,14 @@ function updateDisplay(value) {
             operator = value;
             break;
         case (operator != "" && !(operatorValues.includes(value))):
-            secondNum += value;
+            if (!(secondNum.split("").includes(".")) || (value != ".")) {
+                secondNum += value;
+            }
             break;
         case (operator === "" && !(operatorValues.includes(value))):
-            firstNum += value;
+            if (!(firstNum.split("").includes(".")) || (value != ".")) {
+                firstNum += value;
+            }
             break;
     }
     if (value != "=") {
