@@ -6,27 +6,37 @@ const multiply = (a, b) => a * b;
 
 const divide = (a, b) => a / b;
 
-let firstNum;
-let secondNum;
-let operator;
+let firstNum = "";
+let secondNum = "";
+let operator = "";
 
-function operate(firstNum, secondNum, operator) {
+function operate() {
+    let a = Number(firstNum);
+    let b = Number(secondNum)
+    let output;
     switch(operator) {
         case "+":
-            add(firstNum, secondNum);
+            output = add(a, b);
+            break;
         case "-":
-            subtract(firstNum, secondNum);
+            output = subtract(a, b);
+            break;
         case "*":
-            multiply(firstNum, secondNum);
+            output = multiply(a, b);
+            break;
         case "/":
-            divide(firstNum, secondNum);
+            output = divide(a, b);
+            break;
     }
+    const display = document.querySelector(".display");
+    secondNum = operator = "";
+    firstNum = display.textContent = output;
 }
 
 (function () {
     const numbers = document.querySelector(".numbers");
     const operators = document.querySelector(".operators");
-    const operatorValues = ["+", "-", "=", "/", "*",]
+    const operatorValues = ["=", "+", "-",  "/", "*", "Clear",]
     
 
     for (let i = 0; i <= 9; i++) {
@@ -34,6 +44,9 @@ function operate(firstNum, secondNum, operator) {
         newButton.textContent = i;
         newButton.style.display = "flex";
         newButton.style.flex = "1 1 30%"
+        newButton.addEventListener("click", () => {
+            updateDisplay(`${i}`);
+        })
         numbers.appendChild(newButton);
     }
 
@@ -42,6 +55,39 @@ function operate(firstNum, secondNum, operator) {
         newButton.textContent = value;
         newButton.style.display = "flex"
         newButton.style.flex= "1 1 100%";
+        newButton.addEventListener("click", () => {
+            updateDisplay(value);
+        })
         operators.appendChild(newButton);
     })
 })();
+
+function updateDisplay(value) {
+    const operatorValues = ["+", "-",  "/", "*", "=", "Clear",];
+    
+    function updateText() {
+        const display = document.querySelector(".display");
+        display.textContent = `${firstNum} ${operator} ${secondNum}`;
+    }
+
+    switch(true) {
+        case (value === "Clear"):
+            secondNum = firstNum = operator = "";
+            break;
+        case (value === "=" && secondNum != ""):
+            operate();
+            break;
+        case (operatorValues.includes(value) && secondNum === ""):
+            operator = value;
+            break;
+        case (operator != "" && !(operatorValues.includes(value))):
+            secondNum += value;
+            break;
+        case (operator === ""):
+            firstNum += value;
+            break;
+    }
+    if (value != "=") {
+        updateText();
+    }
+}
