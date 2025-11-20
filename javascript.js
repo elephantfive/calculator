@@ -39,7 +39,7 @@ function operate() {
 (function () {
     const numbers = document.querySelector(".numbers");
     const operators = document.querySelector(".operators");
-    const operatorValues = ["=", "+", "-",  "/", "*", "Clear",]
+    const operatorValues = ["=", "+", "-",  "/", "*", ".", "Backspace", "Clear",]
     
 
     for (let i = 0; i <= 9; i++) {
@@ -66,10 +66,10 @@ function operate() {
 })();
 
 function updateDisplay(value) {
-    const operatorValues = ["+", "-",  "/", "*", "=", "Clear",];
-    
+    const operatorValues = ["+", "-",  "/", "*", "="];
+    const display = document.querySelector(".display");
+
     function updateText() {
-        const display = document.querySelector(".display");
         display.textContent = `${firstNum} ${operator} ${secondNum}`;
 
         if (firstNum === "Don't you try it!") {
@@ -78,6 +78,19 @@ function updateDisplay(value) {
     }
 
     switch(true) {
+        case(value === "Backspace"):
+            switch (true) {
+                case (secondNum != ""):
+                    secondNum = secondNum.slice(0, -1);
+                    break;
+                case (operator != ""):
+                    operator = "";
+                    break;
+                case(firstNum != ""):
+                    firstNum = firstNum.slice(0, -1);
+                    break;
+            }
+            break;
         case (value === "Clear"):
             secondNum = firstNum = operator = "";
             break;
