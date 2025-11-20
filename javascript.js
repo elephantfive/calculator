@@ -12,6 +12,10 @@ let firstNum = "";
 let secondNum = "";
 let operator = "";
 
+document.addEventListener("keydown", function(event) {
+    updateDisplay(event.key);
+});
+
 function operate() {
     let a = Number(firstNum);
     let b = Number(secondNum)
@@ -67,6 +71,7 @@ function operate() {
 
 function updateDisplay(value) {
     const operatorValues = ["+", "-",  "/", "*", "="];
+    const validNumbers = "0123456789+-/*=."
     const display = document.querySelector(".display");
 
     function updateText() {
@@ -77,44 +82,35 @@ function updateDisplay(value) {
         }
     }
 
-    switch(true) {
-        case(value === "Backspace"):
-            switch (true) {
-                case (secondNum != ""):
+    if (validNumbers.includes(value) || (value === "Backspace")) {
+        if (value === "Backspace") {
+            console.log(value);
+            if (secondNum != "") {
                     secondNum = secondNum.slice(0, -1);
-                    break;
-                case (operator != ""):
+                } else if (operator != "") {
                     operator = "";
-                    break;
-                case(firstNum != ""):
+                } else if (firstNum != "") {
                     firstNum = firstNum.slice(0, -1);
-                    break;
-            }
-            break;
-        case (value === "Clear"):
+                }
+        } else if (value === "Clear") {
             secondNum = firstNum = operator = "";
-            break;
-        case (value === "=" && secondNum != ""):
+        } else if (value === "=" && secondNum != "") {
             operate();
             firstNum = "";
-            break;
-        case (operatorValues.includes(value) && firstNum != "" && secondNum === ""):
+        } else if (operatorValues.includes(value) && firstNum != "" && secondNum === "") {
             operator = value;
-            break;
-        case (operatorValues.includes(value) && firstNum != "" && secondNum != ""):
+        } else if (operatorValues.includes(value) && firstNum != "" && secondNum != "") {
             operate()
             operator = value;
-            break;
-        case (operator != "" && !(operatorValues.includes(value))):
+        } else if (operator != "" && !(operatorValues.includes(value))) {
             if (!(secondNum.split("").includes(".")) || (value != ".")) {
                 secondNum += value;
             }
-            break;
-        case (operator === "" && !(operatorValues.includes(value))):
+        } else if (operator === "" && !(operatorValues.includes(value))) {
             if (!(firstNum.split("").includes(".")) || (value != ".")) {
                 firstNum += value;
             }
-            break;
+        }
     }
     if (value != "=") {
         updateText();
